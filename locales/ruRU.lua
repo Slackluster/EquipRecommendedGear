@@ -31,6 +31,7 @@ L.LINK_COPIED =                          "Ссылка скопирована в
 L.KEYBINDINGS_AND_SLASH_COMMANDS =       SETTINGS_KEYBINDINGS_LABEL .. " & Слэш-команды" -- "Keybindings"
 _G["BINDING_NAME_ERG_DOTHETHING"] =      app.NameShort .. ": Наденьте рекомендованная экипировка" -- Not the addon name, but the action
 L.DO_THE_THING =                         "Надеть рекомендуемую экипировку" -- Not the addon name, but the action
+L.UNEQUIP_ALL_GEAR =                     "Снять всю экипировку"
 L.OPEN_SETTINGS =                        "Откройте настройки"
 
 L.GENERAL =                              GENERAL -- "General"
@@ -50,9 +51,12 @@ L.INCLUDE_WEAPONS =                      "Учитывать оружие"
 L.INCLUDE_WEAPONS_DESC =                 "Учитывать оружие при рекомендациях."
 
 -- Equip Recommended Gear
+L.SHIFT =                                "Shift" -- Followed by LMB or RMB
 L.ERROR_COMBAT =                         "Нельзя рекомендовать экипировку во время боя"
+L.ERROR_COMBAT_UNEQUIP =                 "Нельзя снять экипировку во время боя"
 L.ERROR_INVENTORY =                      "Не удалось прочитать предметы в сумках"
 L.ERROR_EQUIPPED =                       "Не удалось прочитать надетые предметы"
 L.ERROR_EQUIP =                          "Не удалось надеть рекомендованную экипировку"
+L.ERROR_BAG_SPACE =                      "Недостаточно места в сумках, чтобы снять всю экипировку"
 L.EQUIP_NO_UPGRADE =                     "У вас уже надета рекомендованная экипировка для %s" -- %s becomes "Spec Class"
 L.EQUIP_UPGRADE =                        "Надета рекомендованная экипировка для %s" -- %s becomes "Spec Class"

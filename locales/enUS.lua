@@ -31,6 +31,7 @@ L.LINK_COPIED =                          "Link copied to clipboard"
 L.KEYBINDINGS_AND_SLASH_COMMANDS =       SETTINGS_KEYBINDINGS_LABEL .. " & Slash Commands" -- "Keybindings"
 _G["BINDING_NAME_ERG_DOTHETHING"] =      app.NameShort .. ": Equip Recommended Gear" -- Not the addon name, but the action
 L.DO_THE_THING =                         "Equip recommended gear" -- Not the addon name, but the action
+L.UNEQUIP_ALL_GEAR =                     "Unequip all gear"
 L.OPEN_SETTINGS =                        "Open the settings"
 
 L.GENERAL =                              GENERAL -- "General"
@@ -50,9 +51,12 @@ L.INCLUDE_WEAPONS =                      "Include Weapons"
 L.INCLUDE_WEAPONS_DESC =                 "Include weapons when doing the thing."
 
 -- Equip Recommended Gear
+L.SHIFT =                                "Shift" -- Followed by LMB or RMB
 L.ERROR_COMBAT =                         "Cannot recommend gear while in combat"
+L.ERROR_COMBAT_UNEQUIP =                 "Cannot unequip gear while in combat"
 L.ERROR_INVENTORY =                      "Could not read items in inventory"
 L.ERROR_EQUIPPED =                       "Could not read equipped items"
 L.ERROR_EQUIP =                          "Could not equip recommended gear"
+L.ERROR_BAG_SPACE =                      "Not enough bag space to unequip all gear"
 L.EQUIP_NO_UPGRADE =                     "You are currently equipped with the recommended gear for %s" -- %s becomes "Spec Class"
 L.EQUIP_UPGRADE =                        "Equipped gear recommended for %s" -- %s becomes "Spec Class"

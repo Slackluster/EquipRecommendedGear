@@ -298,9 +298,11 @@ function app:CreateSettings()
 
 		local leftText = { "|cffFFFFFF" ..
 			"/erg",
+			"/erg unequip",
 			"/erg settings" }
 		local middleText = {
 			L.DO_THE_THING,
+			L.UNEQUIP_ALL_GEAR,
 			L.OPEN_SETTINGS }
 		leftText = table.concat(leftText, "\n\n")
 		middleText = table.concat(middleText, "\n\n")

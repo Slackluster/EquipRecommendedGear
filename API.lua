@@ -11,6 +11,9 @@ EquipRecommendedGear:DoTheThing(1)
 -- Equip recommended gear, and send no chat message regardless of if any new gear was equipped
 EquipRecommendedGear:DoTheThing(0)
 
+-- Unequip all gear
+EquipRecommendedGear:UnequipAll()
+
 -- Returns the item level (since C_Item.GetDetailedItemLevelInfo() is currently unreliable)
 EquipRecommendedGear:GetItemLevel(itemLink)
 

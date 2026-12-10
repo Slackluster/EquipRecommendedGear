@@ -31,6 +31,7 @@ L.LINK_COPIED =                          "Lien copié dans le presse-papiers"
 L.KEYBINDINGS_AND_SLASH_COMMANDS =       SETTINGS_KEYBINDINGS_LABEL .. " & Commandes « Slash »" -- "Keybindings"
 _G["BINDING_NAME_ERG_DOTHETHING"] =      app.NameShort .. ": Équiper l'équipement recommandé" -- Not the addon name, but the action
 L.DO_THE_THING =                         "Équiper l'équipement recommandé" -- Not the addon name, but the action
+L.UNEQUIP_ALL_GEAR =                     "Retirer tout l'équipement"
 L.OPEN_SETTINGS =                        "Ouvrir les paramètres"
 
 L.GENERAL =                              GENERAL -- "General"
@@ -50,9 +51,12 @@ L.INCLUDE_WEAPONS =                      "Inclure les armes"
 L.INCLUDE_WEAPONS_DESC =                 "Inclure les armes lors de l'exécution de cette action."
 
 -- Equip Recommended Gear
+L.SHIFT =                                "Maj" -- Followed by LMB or RMB
 L.ERROR_COMBAT =                         "Impossible de recommander de l'équipement en combat"
+L.ERROR_COMBAT_UNEQUIP =                 "Impossible de retirer l'équipement en combat"
 L.ERROR_INVENTORY =                      "Impossible de lire les objets de l'inventaire"
 L.ERROR_EQUIPPED =                       "Impossible de lire les objets équipés"
 L.ERROR_EQUIP =                          "Impossible d'équiper l'équipement recommandé"
+L.ERROR_BAG_SPACE =                      "Pas assez d'espace dans les sacs pour retirer tout l'équipement"
 L.EQUIP_NO_UPGRADE =                     "Vous portez déjà l'équipement recommandé pour %s" -- %s becomes "Spec Class"
 L.EQUIP_UPGRADE =                        "Équipement recommandé équipé pour %s" -- %s becomes "Spec Class"

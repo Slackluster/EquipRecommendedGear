@@ -32,9 +32,13 @@ function app:CreateAssets()
 	app.Button:SetPushedTexture("Interface\\AddOns\\EquipRecommendedGear\\assets\\button-pushed.png")
 	app.Button:SetPoint("RIGHT", PaperDollSidebarTab1, "LEFT", -4, 0)
 	app.Button:SetFrameStrata("HIGH")
-	app.Button:RegisterForClicks("AnyDown", "AnyUp")
+	app.Button:RegisterForClicks("LeftButtonUp")
 	app.Button:SetScript("OnClick", function()
-		api:DoTheThing()
+		if IsShiftKeyDown() then
+			api:UnequipAll()
+		else
+			api:DoTheThing()
+		end
 	end)
 	app.Button:HookScript("OnMouseDown", function()
 		app.Button:GetHighlightTexture():Hide()
@@ -42,35 +46,16 @@ function app:CreateAssets()
 	app.Button:SetScript("OnMouseUp", function()
 		app.Button:GetHighlightTexture():Show()
 	end)
-	app.Button:SetScript("OnEnter", function()
-		app.Button.Tooltip:Show()
+	app.Button:SetScript("OnEnter", function(self)
+		GameTooltip:ClearLines()
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetText(app.NameLong .. "\n" .. L.SHIFT .. " " .. app.IconLMB .. "|cffFFFFFF: " .. L.UNEQUIP_ALL_GEAR)
+		GameTooltip:Show()
 	end)
 	app.Button:SetScript("OnLeave", function()
 		app.Button:GetHighlightTexture():Show()
-		app.Button.Tooltip:Hide()
+		GameTooltip:Hide()
 	end)
-
-	app.Button.Tooltip = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
-	app.Button.Tooltip:SetFrameStrata("TOOLTIP")
-	app.Button.Tooltip:SetBackdrop({
-		bgFile = "Interface/Tooltips/UI-Tooltip-Background",
-		edgeFile = "Interface/Tooltips/UI-Tooltip-Border",
-		edgeSize = 16,
-		insets = { left = 4, right = 4, top = 4, bottom = 4 },
-	})
-	app.Button.Tooltip:SetBackdropColor(0, 0, 0, 0.7)
-	app.Button.Tooltip:EnableMouse(true)
-
-	local string = app.Button.Tooltip:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-	string:SetPoint("CENTER", app.Button.Tooltip, "CENTER")
-	string:SetPoint("TOP", app.Button.Tooltip, "TOP", 0, -10)
-	string:SetJustifyH("CENTER")
-	string:SetText(app.NameLong)
-	string:SetScale(1.1)
-	app.Button.Tooltip:SetHeight(string:GetStringHeight()*1.1+20)
-	app.Button.Tooltip:SetWidth(string:GetStringWidth()*1.1+20)
-	app.Button.Tooltip:Hide()
-	app.Button.Tooltip:SetPoint("BOTTOMLEFT", app.Button, "TOPRIGHT", 0, 4)
 end
 
 function api:DoTheThing(msg)
@@ -477,6 +462,77 @@ function api:DoTheThing(msg)
 			end
 		else
 			app:Print(L.ERROR_EQUIP)
+		end
+
+		app.Flag.Busy = false
+	end)
+end
+
+----------------------
+-- UNEQUIP ALL GEAR --
+----------------------
+
+function api:UnequipAll()
+	assert(self == api, "Call EquipRecommendedGear:UnequipAll(), not EquipRecommendedGear.UnequipAll()")
+
+	if app.Flag.Busy then return end
+
+	if InCombatLockdown() then
+		app:Print(L.ERROR_COMBAT_UNEQUIP)
+		return
+	end
+
+	ClearCursor()
+
+	local equippedSlots = {}
+	for slot = 1, 18 do
+		if slot ~= 4 and GetInventoryItemID("player", slot) then
+			table.insert(equippedSlots, slot)
+		end
+	end
+
+	if #equippedSlots == 0 then return end
+
+	local emptySlots = {}
+	for bag = 0, NUM_BAG_SLOTS do
+		local freeSlots, bagFamily = C_Container.GetContainerNumFreeSlots(bag)
+		if freeSlots and freeSlots > 0 and bagFamily == 0 then
+			local numSlots = C_Container.GetContainerNumSlots(bag)
+			for bagSlot = 1, numSlots do
+				if not C_Container.GetContainerItemID(bag, bagSlot) then
+					table.insert(emptySlots, { bag = bag, bagSlot = bagSlot })
+				end
+			end
+		end
+	end
+
+	if #emptySlots == 0 then
+		app:Print(L.ERROR_BAG_SPACE)
+		return
+	end
+
+	app.Flag.Busy = true
+
+	local unequipCount = math.min(#equippedSlots, #emptySlots)
+	for i = 1, unequipCount do
+		if not IsInventoryItemLocked(equippedSlots[i]) then
+			ClearCursor()
+			PickupInventoryItem(equippedSlots[i])
+			if CursorHasItem() then
+				C_Container.PickupContainerItem(emptySlots[i].bag, emptySlots[i].bagSlot)
+			end
+		end
+	end
+	ClearCursor()
+
+	C_Timer.After(1, function()
+		if #emptySlots < #equippedSlots then
+			for slot = 1, 18 do
+				if slot ~= 4 and GetInventoryItemID("player", slot) then
+					app:Print(L.ERROR_BAG_SPACE)
+					break
+				end
+			end
 		end
 
 		app.Flag.Busy = false

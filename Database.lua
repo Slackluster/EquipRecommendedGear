@@ -14,6 +14,7 @@ _G["BINDING_NAME_SLACKWARE"] = "Slackware"
 app.Icon = "Interface\\Icons\\garrison_bluearmorupgrade"
 app.IconReady = CreateSimpleTextureMarkup("Interface\\RaidFrame\\ReadyCheck-Ready")
 app.IconNotReady = CreateSimpleTextureMarkup("Interface\\RaidFrame\\ReadyCheck-NotReady")
+app.IconLMB = CreateAtlasMarkup("housing-hotkey-icon-leftclick")
 
 app.Slot = {
 	["INVTYPE_HEAD"] = 1,

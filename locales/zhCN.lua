@@ -31,6 +31,7 @@ L.LINK_COPIED =                          "链接已复制到剪贴板"
 L.KEYBINDINGS_AND_SLASH_COMMANDS =       SETTINGS_KEYBINDINGS_LABEL .. " & 斜杠命令" -- "Keybindings"
 _G["BINDING_NAME_ERG_DOTHETHING"] =      app.NameShort .. ": 装备推荐装备" -- Not the addon name, but the action
 L.DO_THE_THING =                         "装备推荐装备" -- Not the addon name, but the action
+L.UNEQUIP_ALL_GEAR =                     "卸下所有装备"
 L.OPEN_SETTINGS =                        "打开设置"
 
 L.GENERAL =                              GENERAL -- "General"
@@ -50,9 +51,12 @@ L.INCLUDE_WEAPONS =                      "包含武器"
 L.INCLUDE_WEAPONS_DESC =                 "执行此操作时包含武器。"
 
 -- Equip Recommended Gear
+L.SHIFT =                                "Shift" -- Followed by LMB or RMB
 L.ERROR_COMBAT =                         "战斗中无法推荐装备"
+L.ERROR_COMBAT_UNEQUIP =                 "战斗中无法卸下装备"
 L.ERROR_INVENTORY =                      "无法读取背包中的物品"
 L.ERROR_EQUIPPED =                       "无法读取已装备物品"
 L.ERROR_EQUIP =                          "无法装备推荐的装备"
+L.ERROR_BAG_SPACE =                      "背包空间不足，无法卸下所有装备"
 L.EQUIP_NO_UPGRADE =                     "你当前已为 %s 装备推荐装备" -- %s becomes "Spec Class"
 L.EQUIP_UPGRADE =                        "已为 %s 装备推荐装备" -- %s becomes "Spec Class"

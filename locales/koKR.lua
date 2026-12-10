@@ -31,6 +31,7 @@ L.LINK_COPIED =                          "링크를 클립보드에 복사했습
 L.KEYBINDINGS_AND_SLASH_COMMANDS =       SETTINGS_KEYBINDINGS_LABEL .. " 및 슬래시 명령어" -- "Keybindings"
 _G["BINDING_NAME_ERG_DOTHETHING"] =      app.NameShort .. ": 추천 장비 착용" -- Not the addon name, but the action
 L.DO_THE_THING =                         "추천 장비 착용" -- Not the addon name, but the action
+L.UNEQUIP_ALL_GEAR =                     "모든 장비 해제"
 L.OPEN_SETTINGS =                        "설정 열기"
 
 L.GENERAL =                              GENERAL -- "General"
@@ -50,9 +51,12 @@ L.INCLUDE_WEAPONS =                      "무기 포함"
 L.INCLUDE_WEAPONS_DESC =                 "이 작업을 할 때 무기를 포함합니다."
 
 -- Equip Recommended Gear
+L.SHIFT =                                "Shift" -- Followed by LMB or RMB
 L.ERROR_COMBAT =                         "전투 중에는 장비를 추천할 수 없습니다"
+L.ERROR_COMBAT_UNEQUIP =                 "전투 중에는 장비를 해제할 수 없습니다"
 L.ERROR_INVENTORY =                      "가방의 아이템 정보를 읽을 수 없습니다"
 L.ERROR_EQUIPPED =                       "착용 중인 아이템 정보를 읽을 수 없습니다"
 L.ERROR_EQUIP =                          "추천 장비를 착용할 수 없습니다"
+L.ERROR_BAG_SPACE =                      "모든 장비를 해제할 가방 공간이 부족합니다"
 L.EQUIP_NO_UPGRADE =                     "%s에 권장되는 장비를 이미 착용하고 있습니다" -- %s becomes "Spec Class"
 L.EQUIP_UPGRADE =                        "%s의 추천 장비를 착용했습니다" -- %s becomes "Spec Class"

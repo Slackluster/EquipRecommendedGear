@@ -31,6 +31,7 @@ L.LINK_COPIED =                          "Link in die Zwischenablage kopiert"
 L.KEYBINDINGS_AND_SLASH_COMMANDS =       SETTINGS_KEYBINDINGS_LABEL .. " & Slash-Befehle" -- "Keybindings"
 _G["BINDING_NAME_ERG_DOTHETHING"] =      app.NameShort .. ": Empfohlene Ausrüstung anlegen" -- Not the addon name, but the action
 L.DO_THE_THING =                         "Empfohlene Ausrüstung anlegen" -- Not the addon name, but the action
+L.UNEQUIP_ALL_GEAR =                     "Gesamte Ausrüstung ablegen"
 L.OPEN_SETTINGS =                        "Einstellungen öffnen"
 
 L.GENERAL =                              GENERAL -- "General"
@@ -50,9 +51,12 @@ L.INCLUDE_WEAPONS =                      "Waffen berücksichtigen"
 L.INCLUDE_WEAPONS_DESC =                 "Waffen bei der Aktion berücksichtigen."
 
 -- Equip Recommended Gear
+L.SHIFT =                                "Umschalt" -- Followed by LMB or RMB
 L.ERROR_COMBAT =                         "Während des Kampfes kann keine Ausrüstung empfohlen werden"
+L.ERROR_COMBAT_UNEQUIP =                 "Während des Kampfes kann keine Ausrüstung abgelegt werden"
 L.ERROR_INVENTORY =                      "Gegenstände im Inventar konnten nicht gelesen werden"
 L.ERROR_EQUIPPED =                       "Angelegte Gegenstände konnten nicht gelesen werden"
 L.ERROR_EQUIP =                          "Empfohlene Ausrüstung konnte nicht angelegt werden"
+L.ERROR_BAG_SPACE =                      "Nicht genug Taschenplatz, um die gesamte Ausrüstung abzulegen"
 L.EQUIP_NO_UPGRADE =                     "Du trägst derzeit die empfohlene Ausrüstung für %s" -- %s becomes "Spec Class"
 L.EQUIP_UPGRADE =                        "Empfohlene Ausrüstung für %s angelegt" -- %s becomes "Spec Class"

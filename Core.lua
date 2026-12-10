@@ -112,6 +112,8 @@ function app:CreateSlashCommands()
 
 		if command == "" then
 			EquipRecommendedGear:DoTheThing()
+		elseif command == "unequip" then
+			EquipRecommendedGear:UnequipAll()
 		elseif command == "debug" then
 			if app.Settings.debug == false then
 				app.Settings.debug = true
